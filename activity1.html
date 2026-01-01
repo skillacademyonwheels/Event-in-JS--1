@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+
+        #chest {
+            width: 200px;
+            height: 100px;
+            background-color: brown;
+            color: white;
+            text-align: center;
+            line-height: 100px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        #chest.open {
+            background-color: gold;
+            color: black;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>JavaScript Events - Mouse Out & Over</h1>
+    <div id="chest"> Chest of Magic</div>
+    <br><br>
+
+    <h1>JavaScript Events - Click Events 
+    </h1>
+    <form name="myform">
+        <label><b>Enter a Number:</b></label>
+        <input type="number" name="num1" id="num1" min="10" max="100" required>
+        <br><br>
+        <button type="button">Submit</button>
+    </form>
+
+    <p id="myp"></p>
+
+
+
+    <script>
+        const chest = document.getElementById('chest');
+        const myp = document.getElementById('myp');
+        const num1 = document.getElementById('num1');
+
+        chest.addEventListener('mouseover',()=>{
+            chest.classList.add('open');
+            chest.textContent = 'You found the treasure!';
+        })
+        chest.addEventListener('mouseout',()=>{
+            chest.classList.remove('open');
+            chest.textContent = 'Chest of Magic';
+        })
+
+
+     
+        const button = document.querySelector('button');
+        button.addEventListener('click',()=>{
+            
+        if(num1.checkValidity()){
+            
+            if(num1.value % 2 === 0){
+                myp.textContent = 'The number is Even';
+
+            } else {
+                myp.textContent = 'The number is Odd';
+            }
+
+
+        } else {
+             myp.textContent = num1.validationMessage;
+        }           
+
+        })
+
+
+    </script>
+</body>
+</html>

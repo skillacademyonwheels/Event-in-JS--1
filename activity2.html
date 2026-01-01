@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Event Handling in JS - Prevent Default</h1>
+
+    <form name="myform" id="myform">
+        <label><b>Enter a Number:</b></label>
+        <input type="number" name="num1" id="num1" min="10" max="100" required>
+        <br><br>
+        <button type="submit">Submit</button>
+
+        <script>
+        const form = document.getElementById('myform');
+        const num1 = document.getElementById('num1');
+
+        form.addEventListener('submit',(e)=>{
+            e.preventDefault();
+
+            if(num1.checkValidity()){
+                alert('Form Submitted Successfully');
+            } else {
+                alert(num1.validationMessage);
+            }
+
+        })
+        </script>
+</body>
+</html>
